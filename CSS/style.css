@@ -1,0 +1,743 @@
+/* --- Global Variables --- */
+:root {
+  --bg-dark: #0f0f0f;
+  --nav-bg: #111111;
+  --card-bg: #161616;
+  --accent-color: #5cffe4;
+  --text-white: #ffffff;
+  --text-gray: #a0a0a0;
+}
+
+/* --- Base Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column; /* Stack Nav, Main, and Footer vertically */
+  min-height: 100vh; /* Takes full height of the screen */
+  margin: 0;
+  /* overflow-x: hidden; */
+}
+
+/* This pushes the footer down by growing to fill all empty space */
+main,
+.main-container {
+  flex: 1 0 auto;
+}
+
+/* The footer will now naturally sit at the absolute bottom */
+footer {
+  flex-shrink: 0;
+}
+
+/* --- Shared Layout Container --- */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  width: 100%;
+  position: relative;
+}
+
+.wordmark-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  /* Creates a subtle pink-to-white gradient */
+  background: linear-gradient(to right, var(--accent-color), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  padding-left: 15px;
+}
+
+/* Adds a small "accent bar" before the name for a designer touch */
+.wordmark-logo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 24px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+}
+/* --- Navbar --- */
+.navbar {
+  width: 100%;
+  height: 80px;
+  background-color: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  border-bottom: 1px solid #222;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logo i {
+  font-size: 24px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 100%;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-gray);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  height: 100%;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-links li.active a,
+.nav-links li:hover a {
+  color: var(--accent-color);
+}
+
+.nav-links li.active {
+  background: rgba(255, 194, 249, 0.1);
+  border-radius: 8px;
+}
+
+/* --- Hero Section --- */
+.hero-container {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  z-index: 10;
+  max-width: 800px;
+}
+
+.name {
+  font-size: 80px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.typing-text {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: var(--text-gray);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+/* --- Blobs --- */
+.blob {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-color: var(--accent-color);
+  filter: blur(40px);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.blob-top {
+  top: 10%;
+  left: 60%;
+  border-radius: 50%;
+}
+
+.blob-bottom {
+  bottom: 10%;
+  left: 10%;
+  border-radius: 40% 60% 70% 30%;
+}
+
+/* --- Typing Cursor --- */
+.cursor {
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ========================= */
+/* ===== ABOUT SECTION ===== */
+/* ========================= */
+
+.about-section {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+}
+
+/* --- About Layout --- */
+.about-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  max-width: 600px;
+}
+
+.sub-heading {
+  font-size: 14px;
+  color: var(--text-gray);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.main-heading {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-description {
+  color: var(--text-gray);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* --- Stats --- */
+.stats-container {
+  display: flex;
+  gap: 40px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-gray);
+}
+
+/* --- Contact Buttons --- */
+.contact-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--card-bg);
+  color: var(--text-white);
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Styling for the new icons to match image_b7eb68.png */
+.contact-btn i {
+  font-size: 20px;
+  margin-right: 20px;
+  color: #00f2ea; /* The specific bright cyan from your pic */
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  border-color: var(--accent-color); /* Hover turns border pink */
+  transform: translateY(-3px);
+  background-color: rgba(0, 242, 234, 0.05); /* Very subtle cyan glow */
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .name {
+    font-size: 52px;
+  }
+
+  .typing-text {
+    font-size: 28px;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+}
+
+/* --- Milestones Section Layout --- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 20px;
+  padding: 60px 0;
+}
+
+/* Bento Tile Base */
+.bento-tile {
+  background: rgba(255, 255, 255, 0.03); /* Glassmorphism effect */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bento-tile:hover {
+  border-color: #00f2ea; /* Cyan glow on hover */
+  background: rgba(0, 242, 234, 0.02);
+  transform: translateY(-5px);
+}
+
+.skill-group {
+  margin-bottom: 25px; /* This creates the space between the groups */
+}
+
+.skill-group h4 {
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* This targets the very last group (Design) so it doesn't add extra space at the bottom of the card */
+.skill-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom Tile Sizes */
+.tile-large {
+  grid-column: span 2;
+}
+.tile-medium {
+  grid-column: span 1;
+}
+
+.tile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #00f2ea; /* Signature cyan dot */
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00f2ea;
+}
+
+.bento-tile h2 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--text-gray);
+  text-transform: uppercase;
+}
+
+/* Content Styling */
+.m-date {
+  color: #00f2ea;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.skill-pills span {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* --- Services Section --- */
+
+.services-section {
+  padding: 80px 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.service-card {
+  background-color: var(--card-bg);
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 40px;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.service-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-10px);
+  background-color: rgba(255, 194, 249, 0.02);
+}
+
+.icon-box {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 194, 249, 0.1); /* Subtle pink glow */
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+/* The tilted background effect behind icons */
+.icon-box::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: inherit;
+  transform: rotate(15deg);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.icon-box i {
+  font-size: 24px;
+  color: var(--accent-color);
+}
+
+.service-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-white);
+}
+
+.service-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-gray);
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr; /* 1 column on mobile */
+  }
+}
+
+/* --- Portfolio Section --- */
+.portfolio-section {
+  padding: 80px 0;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 Columns on desktop */
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.portfolio-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden; /* Clips the overlay to the rounded corners */
+  background-color: var(--card-bg);
+  border: 1px solid #222;
+  aspect-ratio: 4 / 3; /* Keeps all cards the same size */
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Prevents image distortion */
+  transition: transform 0.5s ease;
+}
+
+/* Hover Effect: Zoom Image */
+.portfolio-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Overlay Styling */
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 15, 15, 0.85); /* Dark tint */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 20px;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.overlay-text h3 {
+  color: var(--text-white);
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.overlay-text p {
+  color: var(--accent-color);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.view-project {
+  display: inline-block;
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 2px;
+  transition: 0.3s;
+}
+
+.view-project:hover {
+  color: var(--accent-color);
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Contact Section --- */
+.contact-section {
+  padding: 80px 0;
+}
+
+.contact-container {
+  display: flex;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.contact-form-wrapper {
+  flex: 2;
+}
+
+.contact-form .form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--card-bg);
+  border: 1px solid #222;
+  border-radius: 8px;
+  color: var(--text-white);
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent-color);
+}
+
+.submit-btn {
+  background-color: var(--accent-color);
+  color: #000;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 194, 249, 0.2);
+}
+
+/* Contact Info Items */
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.info-icon {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 194, 249, 0.1);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.info-text span {
+  display: block;
+  color: var(--text-gray);
+  font-size: 13px;
+}
+
+.info-text p {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: var(--nav-bg);
+  padding: 40px 0;
+  border-top: 1px solid #222;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  justify-content: space-between; /* Brand Left, Copyright Right */
+  align-items: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent-color); /* Matches your pink theme */
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.footer-wordmark {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--accent-color), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-color); /* The signature accent bar */
+}
+
+.footer-copyright p {
+  color: var(--text-gray);
+  font-size: 14px;
+  margin: 0;
+}
+/* Maintain responsiveness */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 20px;
+    text-align: center;
+  }
+}
